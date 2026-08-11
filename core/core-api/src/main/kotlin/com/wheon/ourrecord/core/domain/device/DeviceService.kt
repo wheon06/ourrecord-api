@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class DeviceService(
-    private val deviceManger: DeviceManger
+    private val deviceManger: DeviceManger,
 ) {
     fun loginDevice(user: User, pushKey: String, platform: PlatformType) {
         deviceManger.loginDevice(user.id, pushKey, platform)

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController
 
 @RestController
 class DeviceController(
-    private val deviceService: DeviceService
+    private val deviceService: DeviceService,
 ) {
     @PutMapping("/api/v1/devices/me")
     fun putDevice(

@@ -20,7 +20,7 @@ class DeviceManger(
                     platform = platform,
                     pushKey = pushKey,
                     lastSeenAt = LocalDateTime.now(),
-                )
+                ),
             )
     }
 
