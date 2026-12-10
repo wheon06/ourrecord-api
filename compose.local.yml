@@ -1,0 +1,30 @@
+name: ourrecord-local
+
+services:
+  postgres:
+    image: postgres:16.14
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_DB: ourrecord-local
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres -d ourrecord-local"]
+      interval: 2s
+      retries: 15
+
+  minio:
+    image: firstfinger/minio:latest
+    ports: ["9000:9000", "9002:9002"]
+    environment:
+      MINIO_ROOT_USER: localuser
+      MINIO_ROOT_PASSWORD: localpassword
+      MINIO_REGION: ap-northeast-2
+    volumes:
+      - ./data/minio:/data
+
+volumes:
+  postgres-data:
+  minio-data:

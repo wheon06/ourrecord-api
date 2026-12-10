@@ -1,3 +1,4 @@
+.kotlin
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
@@ -14,3 +15,6 @@ out/
 
 .claude
 .env
+
+### Local ###
+data/
